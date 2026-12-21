@@ -1,0 +1,16 @@
+[
+ {"id":"clipchamp","name":"רינדור וידאו ב-Clipchamp","cat":"עריכה ורינדור וידאו","procs":["clipchamp.exe"],"hint":["clipchamp"],"rule":"active"},
+ {"id":"davinci","name":"עריכה ורינדור ב-DaVinci Resolve","cat":"עריכה ורינדור וידאו","procs":["resolve.exe"],"hint":["davinci resolve"],"rule":"active"},
+ {"id":"premiere","name":"עריכה ורינדור ב-Premiere Pro","cat":"עריכה ורינדור וידאו","procs":["adobe premiere pro.exe"],"hint":["premiere pro"],"rule":"active"},
+ {"id":"capcut","name":"עריכה ורינדור ב-CapCut","cat":"עריכה ורינדור וידאו","procs":["capcut.exe"],"hint":["capcut"],"rule":"active"},
+ {"id":"handbrake","name":"המרת וידאו ב-HandBrake","cat":"עריכה ורינדור וידאו","procs":["handbrake.exe","handbrakecli.exe"],"hint":["handbrake"],"rule":"active"},
+ {"id":"claudecode","name":"עבודה עם Claude Code","cat":"קוד ובינה מלאכותית","procs":["claude.exe"],"cmd":["@anthropic-ai/claude-code","@anthropic-ai\\claude-code"],"hint":["claude"],"rule":"active"},
+ {"id":"vscode","name":"עבודה ב-VS Code","cat":"קוד ובינה מלאכותית","procs":["code.exe"],"hint":["visual studio code"],"rule":"active"},
+ {"id":"cursor","name":"עבודה ב-Cursor","cat":"קוד ובינה מלאכותית","procs":["cursor.exe"],"hint":["cursor"],"rule":"active"},
+ {"id":"blender","name":"עבודה ב-Blender","cat":"3D ומשחקים","procs":["blender.exe"],"hint":["blender"],"rule":"open"},
+ {"id":"unity","name":"עבודה ב-Unity","cat":"3D ומשחקים","procs":["unity.exe"],"hint":["unity"],"rule":"open"},
+ {"id":"unreal","name":"עבודה ב-Unreal Engine","cat":"3D ומשחקים","procs":["unrealeditor.exe"],"hint":["unreal engine"],"rule":"open"},
+ {"id":"steamgames","name":"משחקי Steam","cat":"3D ומשחקים","procs":[],"path":["steamapps\\common"],"hint":["steam"],"rule":"open"},
+ {"id":"obs","name":"הקלטה ושידור ב-OBS","cat":"הקלטה ושידור","procs":["obs64.exe","obs32.exe"],"hint":["obs studio"],"rule":"active"},
+ {"id":"slicers","name":"הדפסה תלת-ממדית (תוכנות חיתוך)","cat":"הדפסה תלת-ממדית","procs":["bambu-studio.exe","orca-slicer.exe","prusa-slicer.exe","ultimaker-cura.exe"],"hint":["bambu","orcaslicer","prusaslicer","cura"],"rule":"active"}
+]

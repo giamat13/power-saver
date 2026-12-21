@@ -1,0 +1,7 @@
+PowerNap starts in MEASURE-ONLY mode: it changes nothing on your PC and only logs what it would do.
+
+Antivirus / SmartScreen may show a warning because the program is not code-signed and it can
+change sleep settings and devices. The source code is open: https://github.com/GIAMAT13/power-saver
+
+To undo everything PowerNap changed in Windows: open PowerNap > Advanced > "Undo all".
+Uninstalling does not leave settings behind except your own settings file in %APPDATA%\PowerNap.
