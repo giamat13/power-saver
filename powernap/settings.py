@@ -32,7 +32,7 @@ SPEC = {
 DEFAULTS = {k: v[0] for k, v in SPEC.items()}
 DEFAULTS.update(
     mode="balanced", dry_run=True, blocked=[], script_rules={}, custom_catalog=[],
-    src_aw=True, src_stt=True, f_task_end=True, f_wake=True, f_waste=True,
+    src_aw=True, src_stt=True, src_cpu=True, src_net=True, src_win=True, f_task_end=True, f_wake=True, f_waste=True,
     f_cpu=False, f_refresh=False, f_eco=False, f_wifi=False, gpu_off=False,
     f_lights=True, f_bt=False, f_usb=False, f_disk=False, profiles={}, active_profile="", schedule=[], rules=[],
     notify_nap=True, notify_script=True, notify_actions=False, seen_scripts=[],

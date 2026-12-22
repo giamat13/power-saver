@@ -4,8 +4,8 @@ from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QApplication, QMainWindow, QMenu, QSystemTrayIcon
 
-COLORS = {"active": "#f0a020", "saver": "#2ea043", "sleep": "#8b949e",
-          "hibernate": "#8b949e", "paused": "#4a90d9"}
+COLORS = {"active": "#ffb454", "saver": "#6fd3a8", "sleep": "#8fb8ff",
+          "hibernate": "#8fb8ff", "paused": "#b7a0e8"}
 
 
 def dot(color):
@@ -19,7 +19,7 @@ class Window(QMainWindow):
     def __init__(self, engine, port):
         super().__init__()
         self.engine = engine
-        self.setWindowTitle("PowerNap"); self.resize(900, 640)
+        self.setWindowTitle("PowerNap"); self.resize(1100, 760)
         view = QWebEngineView(); view.load(QUrl(f"http://127.0.0.1:{port}/")); self.setCentralWidget(view)
         self.tray = QSystemTrayIcon(dot(COLORS["active"]), self); self.tray.setToolTip("PowerNap")
         menu = QMenu()

@@ -131,9 +131,9 @@ class Engine(threading.Thread):
         reasons = []
         if idle < c["input_grace_sec"]:
             reasons.append("מקלדת/עכבר")
-        if cpu > c["cpu_pct"]:
+        if c["src_cpu"] and cpu > c["cpu_pct"]:
             reasons.append(f"מעבד {cpu:.0f}%")
-        if net > c["net_kbps"]:
+        if c["src_net"] and net > c["net_kbps"]:
             reasons.append(f"רשת {net:.0f}KB/ש׳")
         block, self.info, trees, infos = self.scanner.scan(c)
         self._names = {(i.info["name"] or "").lower() for i in infos.values()}
@@ -145,7 +145,7 @@ class Engine(threading.Thread):
         req = blockers.windows_requests()
         self.info.update(avail=avail, requests=req, admin=actions.is_admin())
         present = bool(pres) or idle < c["input_grace_sec"]
-        reasons += rule_reasons + ["תוכנה: " + b for b in block] + ["נוכחות: " + p for p in pres] + ["Windows: " + r for r in (req or [])]
+        reasons += rule_reasons + ["תוכנה: " + b for b in block] + ["נוכחות: " + p for p in pres] + ["Windows: " + r for r in (req or []) if c["src_win"]]
         blocking = bool(block)
         # a task that blocked sleep just ended while I am away -> short countdown to sleep
         if self._was_blocking and not blocking and not present and not pres:
@@ -176,7 +176,7 @@ class Engine(threading.Thread):
         if reasons:
             self._warned = False
         self.status = dict(level="paused" if paused else want, cpu=cpu, net=net, idle=idle, quiet=quiet,
-                           reasons=reasons, nap_in=nap_in if nap_in is not None and nap_in <= c["nap_warn_sec"] else None,
+                           reasons=reasons, stages=[t_saver, t_sleep, t_hib], nap_in=nap_in if nap_in is not None and nap_in <= c["nap_warn_sec"] else None,
                            dry=c["dry_run"], task_pending=self._task_pending)
         if want != "active" and not paused:
             stats.add(("d_" if c["dry_run"] else "r_") + want, dt)

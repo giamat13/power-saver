@@ -1,41 +1,75 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>PowerNap</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bg:#0f1720;--card:#18222e;--line:#263445;--tx:#e8eef5;--mut:#8da0b3;--acc:#3ddc97;--warn:#f0a020}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx)}
-header{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
-header h1{margin:0;font-size:22px}#dot{width:14px;height:14px;border-radius:50%;background:var(--warn)}
-nav{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--line)}
-nav button{background:none;border:0;color:var(--mut);padding:12px 16px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
-nav button.on{color:var(--tx);border-color:var(--acc)}
-main{padding:24px;max-width:860px}section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-.big{font-size:26px;margin:0 0 6px}.mut{color:var(--mut)}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.modes button{padding:22px 8px;font:inherit;font-size:17px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer}
-.modes button.on{border-color:var(--acc);background:#16342b}
-.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#223142;color:var(--tx);cursor:pointer;font:inherit}
-.btn:hover{background:#2b3d52}.row{display:flex;gap:10px;flex-wrap:wrap}
-.set{display:grid;grid-template-columns:1fr 200px 110px auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.set input[type=number]{width:100%;background:#0f1720;border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:6px;font:inherit}
-.set input[type=range]{width:100%;accent-color:var(--acc)}
-#log{white-space:pre-wrap;direction:rtl;font:13px/1.7 Consolas,monospace;max-height:420px;overflow:auto}
-.txt{background:#0f1720;border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:6px;font:inherit}.it{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.it span.g{flex:1}.tag{font-size:12px;border-radius:10px;padding:1px 8px;background:#223142;color:var(--mut)}h3{margin:0 0 8px}
-.note{background:#2a2410;border:1px solid #5a4a14;color:#f3d98a;border-radius:10px;padding:10px 14px}
+:root{--bg:#1a1f3d;--side:#141833;--panel:#232a50;--well:#171c38;--line:#353e6e;--tx:#eef0ff;--mut:#a9afd8;--sun:#ffb454;--moon:#8fb8ff;--ok:#6fd3a8;--lvl:var(--sun);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--tx);display:grid;grid-template-columns:208px 1fr;height:100vh;overflow:hidden}
+:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+aside{background:var(--side);display:flex;flex-direction:column;padding:22px 12px;gap:18px;min-height:0;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px}
+.brand h1{margin:0;font:600 21px "Segoe UI Variable Display","Segoe UI",sans-serif}
+#dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 6px -3px 0 0 var(--lvl);transition:box-shadow .4s}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{background:none;border:0;border-radius:8px;color:var(--mut);padding:9px 12px;font:inherit;text-align:start;cursor:pointer}
+nav button:hover{color:var(--tx);background:#ffffff0d}
+nav button.on{color:var(--tx);background:var(--panel);font-weight:600}
+main{overflow:auto;padding:28px 32px}
+section{display:none;max-width:840px;margin:0 auto}section.on{display:block}
+.card{background:var(--panel);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+h3{margin:0 0 4px;font:600 17px "Segoe UI Variable Display","Segoe UI",sans-serif}h4{margin:18px 0 2px;color:var(--moon);font-size:14px}
+.mut{color:var(--mut)}.card>.mut{margin-bottom:8px}.big{font-size:22px;margin:0 0 6px}
+.hero{padding:8px 4px 26px}
+#state{margin:0;font:300 46px/1.15 "Segoe UI Variable Display","Segoe UI",sans-serif}
+#detail{color:var(--mut);margin-top:6px}
+.track{position:relative;margin:44px 8px 0;height:6px;border-radius:3px;background:var(--line)}
+#fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:3px;background:linear-gradient(to left,var(--sun),var(--moon));transition:width .6s}
+#moon{position:absolute;top:-8px;inset-inline-start:0;width:22px;height:22px;margin-inline-start:-11px;border-radius:50%;background:var(--bg);box-shadow:inset 7px -3px 0 0 var(--lvl);transition:inset-inline-start .6s}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 8px 0;font-size:13px;color:var(--mut);text-align:end}
+.stops span{border-inline-end:2px solid var(--line);padding-inline-end:8px}.stops i{font-style:normal}.stops b{display:block;color:var(--tx);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#ffb45422;color:#ffd9a3;border-radius:20px;padding:4px 14px}
+.modes{display:flex;background:var(--well);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.modes button{flex:1;padding:12px 8px;font:inherit;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer}
+.modes button.on{background:var(--tx);color:var(--side);font-weight:600}
+.btn{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--tx);cursor:pointer;font:inherit;white-space:nowrap}
+.btn:hover{background:#ffffff12;border-color:var(--moon)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.set{display:grid;grid-template-columns:1fr 180px 90px auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#actSet .set{color:var(--mut);font-size:13px;padding:0 0 12px;padding-inline-start:52px}
+#actSet .it{border:0}
+.set input[type=range]{width:100%;accent-color:var(--moon)}
+input[type=number],.txt{background:var(--well);border:1px solid var(--line);border-radius:7px;color:var(--tx);padding:6px 8px;font:inherit;max-width:100%}
+.set input[type=number]{width:100%}
+input[type=checkbox]{appearance:none;flex:none;width:36px;height:20px;margin:0;border-radius:10px;background:var(--well) radial-gradient(circle,var(--mut) 0 6px,#0000 7px) right 2px center/16px 16px no-repeat;border:1px solid var(--line);vertical-align:middle;cursor:pointer;transition:background-position .15s}
+input[type=checkbox]:checked{background-color:var(--ok);border-color:var(--ok);background-image:radial-gradient(circle,var(--side) 0 6px,#0000 7px);background-position:left 2px center}
+input[type=checkbox]:disabled{opacity:.5;cursor:default}
+input[data-d]{appearance:auto;width:14px;height:14px;accent-color:var(--ok)}
+.it{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}.it .g{flex:1;min-width:0;overflow-wrap:anywhere}label.g{display:flex;gap:12px;align-items:center}
+.tag{font-size:12px;border-radius:10px;padding:1px 9px;background:var(--well);color:var(--mut)}.tag:empty{display:none}
+.note{display:flex;gap:12px;align-items:center;background:#ffb4541a;color:#ffd9a3;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+#nap{background:#ff6b6b24;color:#ffc2c2}
+#log{white-space:pre-wrap;font:13px/1.8 "Segoe UI",sans-serif;max-height:calc(100vh - 140px);overflow:auto}
+pre{font:13px/1.6 Consolas,monospace;color:var(--mut)}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:10px;gap:8px}nav{flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}main{padding:16px}.set{grid-template-columns:1fr 80px auto}.set input[type=range],.set span:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div id="dot"></div><h1>PowerNap</h1><span class="mut" id="mini"></span></header>
-<nav id="nav"></nav>
+<aside><div class="brand"><div id="dot"></div><h1>PowerNap</h1></div><nav id="nav"></nav></aside>
 <main>
 <section id="home" class="on">
- <div class="card"><p class="big" id="state">…</p><div class="mut" id="detail"></div></div>
- <div class="modes" id="modes"></div><br>
- <div id="nap" class="note" style="display:none;background:#3a1a1a;border-color:#7a2a2a;color:#f6b0b0"><span id="napt"></span> <button class="btn" onclick="api('cancel_nap')">בטל</button></div>
- <div class="card"><label><input type=checkbox id="dry"> מצב מדידה בלבד (לא משנה כלום במחשב, רק רושם ביומן מה היה עושה)</label></div>
- <div class="row"><button class="btn" onclick="act('screen_off')">כבה מסך עכשיו</button><button class="btn" onclick="act('sleep')">שינה עכשיו</button><button class="btn" onclick="act('hibernate')">היברנייט עכשיו</button></div><br>
- <div class="row"><button class="btn" onclick="pause(3600)">השהה לשעה</button>
- <button class="btn" onclick="pause(10800)">השהה ל-3 שעות</button><button class="btn" onclick="pause(0)">בטל השהיה</button></div>
+ <div class="hero"><h2 id="state">טוען…</h2><div id="detail"></div>
+  <div class="track"><div id="fill"></div><div id="moon"></div></div>
+  <div class="stops"><span><b>כיבוי מסך</b><i id="t0"></i></span><span><b>שינה</b><i id="t1"></i></span><span><b>היברנייט</b><i id="t2"></i></span></div></div>
+ <div id="nap" class="note" style="display:none"><span id="napt"></span><button class="btn" onclick="api('cancel_nap')">בטל את השינה</button></div>
+ <div class="card"><h3>מה משאיר את המחשב ער</h3><div class="chips" id="why"></div></div>
+ <div class="modes" id="modes"></div>
+ <label class="note"><input type=checkbox id="dry"><span>מצב מדידה בלבד: לא משנה כלום במחשב, רק רושם ביומן מה היה עושה</span></label>
+ <div class="card"><h3>עכשיו</h3><div class="row"><button class="btn" onclick="act('screen_off')">כבה מסך</button><button class="btn" onclick="act('sleep')">שינה</button><button class="btn" onclick="act('hibernate')">היברנייט</button></div>
+ <div class="row"><button class="btn" onclick="pause(3600)">השהה לשעה</button><button class="btn" onclick="pause(10800)">השהה ל-3 שעות</button><button class="btn" onclick="pause(0)">בטל השהיה</button></div></div>
 </section>
-<section id="block"><div class="card"><h3>תוכנות</h3><div class="mut">סמן תוכנות שימנעו שינה. הורדות ברשת נתפסות אוטומטית לפי סף הרשת.</div><div id="cat"></div>
+<section id="block"><div class="card"><h3>מונע שינה עכשיו</h3><div id="now"></div></div>
+ <div class="card"><h3>פעילות</h3><div class="mut">מה נחשב שימוש במחשב ומונע שינה.</div><div id="actSet"></div></div>
+ <div class="card"><h3>תוכנות</h3><div class="mut">סמן תוכנות שימנעו שינה. הורדות ברשת נתפסות אוטומטית לפי סף הרשת.</div><div id="cat"></div>
  <div class="row"><button class="btn" onclick="addProg()">הוסף תוכנה</button></div><div id="procs"></div></div>
  <div class="card"><h3>הסקריפטים שלי</h3><div class="mut">סקריפטים שרצים עכשיו. בלי כלל = לא חוסם. הנתיב הספציפי יותר גובר.</div><div id="scripts"></div>
  <div class="row"><input id="newrule" placeholder="נתיב לקובץ או תיקייה, למשל D:\scripts\bots" style="flex:1" class="txt"><button class="btn" onclick="addRule()">הוסף כלל</button></div></div>
@@ -60,8 +94,12 @@ main{padding:24px;max-width:860px}section{display:none}section.on{display:block}
 <script>
 const TOKEN="__TOKEN__",$=id=>document.getElementById(id);
 const TABS=[["home","מצבים"],["block","מה למנוע שינה"],["sleep","מתי לישון"],["extra","חיסכון נוסף"],["prof","פרופילים"],["rules","כללים"],["rep","דוח"],["logs","יומן"],["adv","מתקדם"]];
-const NAMES={active:"עובד",saver:"חיסכון (מסך כבוי)",sleep:"שינה",hibernate:"היברנייט",paused:"מושהה"};
-const COL={active:"#f0a020",saver:"#2ea043",sleep:"#8b949e",hibernate:"#8b949e",paused:"#4a90d9"};
+
+const COL={active:"#ffb454",saver:"#6fd3a8",sleep:"#8fb8ff",hibernate:"#8fb8ff",paused:"#b7a0e8"};
+const HEAD={active:"המחשב ער",saver:"המסך כבוי",sleep:"המחשב ישן",hibernate:"המחשב בהיברנייט",paused:"החיסכון מושהה"};
+const dur=s=>s<3600?Math.round(s/60)+" דק׳":+(s/3600).toFixed(1)+" שעות";
+function drawTrack(s){const t=[0,...s.stages];let p=100;for(let i=0;i<3;i++)if(s.quiet<t[i+1]){p=(i+(s.quiet-t[i])/(t[i+1]-t[i]))*100/3;break}
+ p=Math.max(0,p);$("fill").style.width=p+"%";$("moon").style.insetInlineStart=p+"%";s.stages.forEach((v,i)=>$("t"+i).textContent="אחרי "+dur(v))}
 const MODES=[["max_saving","חיסכון מקסימלי"],["balanced","מאוזן"],["performance","ביצועים"]];
 const SLEEPKEYS=["saver_min","sleep_min","hibernate_hours"];
 $("nav").innerHTML=TABS.map(([id,n],i)=>`<button class="${i?'':'on'}" data-t="${id}">${n}</button>`).join("");
@@ -96,7 +134,9 @@ function addRule(){const p=$("newrule").value.trim();if(p){setRule(p,{block:true
 function setRule(p,r){const x={...S.cfg.script_rules};if(r)x[p]=r;else delete x[p];cfgSet("script_rules",x)}
 function setRow(k,slider){const [d,lo,hi,label,unit]=S.spec[k];
  return `<div class="set"><span>${label}</span>${slider?`<input type=range min=${lo} max=${hi} data-k=${k}>`:"<span></span>"}<input type=number min=${lo} max=${hi} data-k=${k}> <button class="btn" data-r=${k} data-d=${d}>ברירת מחדל</button></div>`}
-function build(){$("sleepSet").innerHTML=SLEEPKEYS.map(k=>setRow(k,1)).join("");
+const ACT=[["","מקלדת/עכבר (תמיד פעיל)","input_grace_sec","מקלדת/עכבר"],["src_cpu","עומס מעבד","cpu_pct","מעבד "],["src_net","תעבורת רשת (הורדות/העלאות)","net_kbps","רשת "],["src_win","בקשות של תוכנות מ-Windows (וידאו, שמע, מצגות)","","Windows: "],["","תוכנות וסקריפטים (לפי הסימון למטה)","proc_cpu_pct","תוכנה: "]];
+function build(){$("actSet").innerHTML=ACT.map(([k,n,t],i)=>`<div class=it><label class=g><input type=checkbox ${k?`data-src=${k}`:"checked disabled"}> ${n}</label><span class=tag id=live${i}></span></div>`+(t?setRow(t,0):"")).join("");
+ $("sleepSet").innerHTML=SLEEPKEYS.map(k=>setRow(k,1)).join("");
  $("advSet").innerHTML=Object.keys(S.spec).map(k=>setRow(k,0)).join("");
  document.querySelectorAll("input[data-k]").forEach(i=>i.oninput=()=>i.value&&api("set",{key:i.dataset.k,value:i.value}));
  document.querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>api("set",{key:b.dataset.r,value:b.dataset.d}));
@@ -129,16 +169,20 @@ async function loadExtra(){const w=await call("wake",0,1),x=await call("waste",0
 async function loadRep(){const r=await call("report",0,1);const f=k=>r.reduce((a,x)=>a+x[k].kwh,0),m=k=>r.reduce((a,x)=>a+x[k].money,0),h=k=>r.reduce((a,x)=>a+x[k].sleep_h,0);
  $("repsum").innerHTML=`<p class=big>אמיתי: ${h("r").toFixed(1)} שעות שינה · ${f("r").toFixed(2)} קוט״ש · ₪${m("r").toFixed(2)}</p><p class=mut>הדמיה (מצב מדידה): ${h("d").toFixed(1)} שעות · ${f("d").toFixed(2)} קוט״ש · ₪${m("d").toFixed(2)}</p>`;
  const mx=Math.max(0.01,...r.map(x=>x.r.kwh+x.d.kwh));$("chart").innerHTML=r.map((x,i)=>{const w=100/Math.max(r.length,1),a=x.r.kwh/mx*150,b=x.d.kwh/mx*150;
-  return `<rect x="${i*w}%" width="${w*.8}%" y="${160-a}" height="${a}" fill="#3ddc97"/><rect x="${i*w}%" width="${w*.8}%" y="${160-a-b}" height="${b}" fill="#4a90d9"/><text x="${i*w}%" y="176" font-size="10" fill="#8da0b3">${x.day.slice(5)}</text>`}).join("")}
+  return `<rect x="${i*w}%" width="${w*.8}%" y="${160-a}" height="${a}" fill="#6fd3a8"/><rect x="${i*w}%" width="${w*.8}%" y="${160-a-b}" height="${b}" fill="#8fb8ff"/><text x="${i*w}%" y="176" font-size="10" fill="#a9afd8">${x.day.slice(5)}</text>`}).join("")}
 document.getElementById("nav").addEventListener("click",e=>{if(e.target.dataset.t=="extra")loadExtra();if(e.target.dataset.t=="rep")loadRep()});
 function render(){if(!built)build();const act=document.activeElement;
  document.querySelectorAll("input[data-k]").forEach(i=>{if(act!==i)i.value=S.cfg[i.dataset.k]});
+ document.querySelectorAll("#actSet input[data-src]").forEach(i=>i.checked=S.cfg[i.dataset.src]);
+ const why=(S.status&&S.status.reasons)||[];
+ $("now").className="chips";$("now").innerHTML=(S.status&&S.status.level=="paused"?"<span class=chip>השהיה ידנית</span>":"")+why.map(r=>`<span class=chip>${esc(r)}</span>`).join("")||"<div class=mut>שום דבר לא מונע שינה כרגע.</div>";
+ ACT.forEach(([k,,,p],i)=>$("live"+i).textContent=k=="src_win"&&S.info.requests===null?"דורש הרשאת מנהל":why.some(r=>r.startsWith(p))?"מונע עכשיו":"");
  $("dry").checked=S.cfg.dry_run;$("auto").checked=S.sys.autostart;
  document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.cfg.mode));
- const s=S.status;if(s&&s.level){$("state").textContent="מצב: "+NAMES[s.level]+(s.dry?" (מדידה בלבד)":"");$("dot").style.background=COL[s.level];
-  $("detail").innerHTML=`זמן בלי שימוש: ${(s.idle/60).toFixed(1)} דק׳ · מעבד ${s.cpu.toFixed(0)}% · רשת ${s.net.toFixed(0)} KB/ש׳<br>פעיל בגלל: ${esc(s.reasons.join(", ")||"כלום")}`;
+ const s=S.status;if(s&&s.level){$("state").textContent=HEAD[s.level]+(s.dry&&s.level!="active"&&s.level!="paused"?" (מדידה)":"");document.body.style.setProperty("--lvl",COL[s.level]);$("why").innerHTML=$("now").innerHTML;drawTrack(s);
+  $("detail").innerHTML=`זמן בלי שימוש: ${(s.idle/60).toFixed(1)} דק׳ · מעבד ${s.cpu.toFixed(0)}% · רשת ${s.net.toFixed(0)} KB/ש׳`;
   $("nap").style.display=s.nap_in!=null?"block":"none";if(s.nap_in!=null)$("napt").textContent=`המחשב יירדם בעוד ${Math.max(0,Math.round(s.nap_in))} שניות`}
- if(!["BUTTON","INPUT","SELECT"].includes(act.tagName)){
+ if(act.closest("nav")||!["BUTTON","INPUT","SELECT"].includes(act.tagName)){
   const cats={};S.catalog.forEach(e=>(cats[e.cat]=cats[e.cat]||[]).push(e));
   $("cat").innerHTML=Object.entries(cats).map(([c,l])=>`<h4>${c}</h4>`+l.map(e=>`<label class=it><input type=checkbox data-bl="${esc(e.id)}" ${S.cfg.blocked.includes(e.id)?"checked":""}><span class=g>${esc(e.name)}</span>${e.running!=null?`<span class=tag>רץ עכשיו (${e.running}%)</span>`:e.installed?`<span class=tag>מותקן</span>`:""}<span class=tag>${e.rule=="open"?"כל עוד פתוח":"כשפעיל"}</span></label>`).join("")).join("");
   $("scripts").innerHTML=S.info.scripts?S.info.scripts.map(x=>`<div class=it><span class=g dir=ltr style="text-align:right">${esc(x.path)}</span><span class=tag>${x.cpu}%</span>${ruleSel(x.path,x.rule)}</div>`).join("")+Object.entries(S.cfg.script_rules).filter(([p])=>!S.info.scripts.some(x=>x.path==p)).map(([p,r])=>`<div class=it><span class=g dir=ltr style="text-align:right">${esc(p)}</span>${ruleSel(p,r)}</div>`).join(""):"";
